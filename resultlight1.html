@@ -1,0 +1,172 @@
+
+<html>
+<head>
+<title>Result</title>
+
+<style>
+.frame {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    border: 2px solid black;
+    display: inline-block;
+}
+
+h1 {
+    color: black;
+}
+
+#videoBox {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame" style="background-color:pink;"
+onclick="changeColor('pink')"></div>
+
+<div class="frame" style="background-color:red;"
+onclick="changeColor('red')"></div>
+
+<div class="frame" style="background-color:hotpink;"
+onclick="changeColor('hotpink')"></div>
+
+<div class="frame" style="background-color:lightgray;"
+onclick="changeColor('lightgray')"></div>
+
+<div class="frame" style="background-color:cyan;"
+onclick="changeColor('cyan')"></div>
+
+<div class="frame" style="background-color:purple;"
+onclick="changeColor('purple')"></div>
+
+<center>
+
+<h1 style="font-size:50px;">RESULT</h1>
+
+<br>
+
+<!-- Video initially hidden -->
+
+<div id="videoBox">
+
+<video id="myVideo" width="400" controls loop>
+    <source src="file:///C:/Users/manna/Downloads/Yeh%20Kaali%20Kaali%20Aankhen%20_%204K%20Ultra%20HD%20_%20Nora%20Fatehi%20x%20Ketika%20Sharma%20x%20Arishfa%20Khan%20_%20B%20Mega%20Tribute.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<br><br>
+
+Sub1:
+<input type="number" id="n1">
+
+<br><br>
+
+Sub2:
+<input type="number" id="n2">
+
+<br><br>
+
+<button onclick="cal()">Submit</button>
+
+<h1 id="n3">Calculated</h1>
+
+<h2 id="message"></h2>
+
+</center>
+
+<script>
+
+// Manual color change
+
+function changeColor(color)
+{
+    document.body.style.backgroundColor = color;
+}
+
+// Automatic color change
+
+var colors = ["pink", "red", "hotpink", "lightgray", "cyan", "purple"];
+
+var i = 0;
+var timer = null;
+
+function startColor()
+{
+    if(timer == null)
+    {
+        timer = setInterval(function()
+        {
+            document.body.style.backgroundColor = colors[i];
+
+            i++;
+
+            if(i >= colors.length)
+            {
+                i = 0;
+            }
+
+        }, 10);
+    }
+}
+
+// Stop automatic color change
+
+function stopColor()
+{
+    clearInterval(timer);
+    timer = null;
+}
+
+// Addition and percentage
+
+function cal()
+{
+    var a = Number(document.getElementById("n1").value);
+    var b = Number(document.getElementById("n2").value);
+
+    var s = a + b;
+    var per = s / 2;
+
+    document.getElementById("n3").innerHTML =
+    "Total = " + s + "<br>" +
+    "Percentage = " + per + "%";
+
+    var video = document.getElementById("myVideo");
+
+    if(s >= 25)
+    {
+        document.getElementById("message").innerHTML =
+        "Congratulations! Video unlocked.";
+
+        document.getElementById("videoBox").style.display = "block";
+
+        startColor();
+
+        video.play().catch(function()
+        {
+            document.getElementById("message").innerHTML =
+            "Click the video Play button to start.";
+        });
+    }
+    else
+    {
+        document.getElementById("message").innerHTML =
+        "Sorry! Total is below 25. Video locked.";
+
+        document.getElementById("videoBox").style.display = "none";
+
+        video.pause();
+        stopColor();
+
+        document.body.style.backgroundColor = "white";
+    }
+}
+
+</script>
+
+</body>
+</html>
